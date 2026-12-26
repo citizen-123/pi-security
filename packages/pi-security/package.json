@@ -35,7 +35,7 @@
   "dependencies": {
     "pi-subagents": "0.62.0",
     "smol-toml": "^1.8.0",
-    "zod": "^4.3.6"
+    "zod": "4.5.4"
   },
   "bundleDependencies": ["pi-subagents"],
   "peerDependencies": {
