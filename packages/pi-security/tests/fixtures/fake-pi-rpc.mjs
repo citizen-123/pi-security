@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { appendFileSync, existsSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, renameSync, writeFileSync } from "node:fs";
 
 let input = Buffer.alloc(0);
 let sessionId = "fixture-session";
@@ -35,7 +35,11 @@ function argumentValue(prefix) {
 }
 
 const startupMarker = argumentValue("--startup-marker=");
-if (startupMarker) writeFileSync(startupMarker, String(process.pid));
+if (startupMarker) {
+  // Tests stop this process as soon as the marker exists, so it must never be visible while empty.
+  writeFileSync(`${startupMarker}.tmp`, String(process.pid));
+  renameSync(`${startupMarker}.tmp`, startupMarker);
+}
 
 function recordAbort() {
   const marker = argumentValue("--abort-marker=");
